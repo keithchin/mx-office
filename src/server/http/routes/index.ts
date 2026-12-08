@@ -67,6 +67,7 @@ import { expertRoutes } from './expert.js';
 import { expertChecksRoutes } from './expert-checks.js';
 import { expertCreateRoutes } from './expert-create.js';
 import { expertReadyRoutes } from './expert-ready.js';
+import { mendixAppsRoutes } from './mendix-apps.js';
 import { expertLockInRoutes } from './expert-lockin.js';
 import { decisionRoutes } from './decisions.js';
 import { dispatchRoutes } from './dispatch.js';
@@ -319,6 +320,10 @@ export const routes: readonly Route[] = [
   expertRoutes.open,
   expertReadyRoutes.check,
   expertReadyRoutes.fix,
+  // ☁️ My Mendix apps: the account's apps, the pick of who you are, Clone from Team Server (mendix-apps/).
+  mendixAppsRoutes.list,
+  mendixAppsRoutes.me,
+  mendixAppsRoutes.clone,
   wizardRoutes.wizard,
   briefRoutes.brief,
   sourceFolderRoutes.sourceFolder,

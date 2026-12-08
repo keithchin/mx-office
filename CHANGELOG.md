@@ -6,7 +6,7 @@ next one. Each entry says what you'll notice, then anything to know. Commit hash
 
 ## Unreleased
 
-Nothing waiting yet.
+- **☁️ My Mendix apps.** On ➕ Add a project, admins see every Mendix app their Mendix account is a member of, with where each one is: an office project (**Open**), a folder on this machine (**Open folder**, which runs the Expert mode readiness check), or nowhere yet (**Clone** from Team Server into the projects home, then the readiness check). App folders that match none of your apps, such as one whose code lives on GitHub, are listed too. The Mendix token needs the `mx:app:metadata:read` scope to list your apps (and `mx:modelrepository:repo:read` to clone). A Mendix company admin is asked once which team member they are.
 
 ## 2026-11-09 · release 86 (`0c31cb9`)
 
