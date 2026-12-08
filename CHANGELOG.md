@@ -7,6 +7,7 @@ next one. Each entry says what you'll notice, then anything to know. Commit hash
 ## Unreleased
 
 - **☁️ My Mendix apps.** On ➕ Add a project, admins see every Mendix app their Mendix account is a member of, with where each one is: an office project (**Open**), a folder on this machine (**Open folder**, which runs the Expert mode readiness check), or nowhere yet (**Clone** from Team Server into the projects home, then the readiness check). App folders that match none of your apps, such as one whose code lives on GitHub, are listed too. The Mendix token needs the `mx:app:metadata:read` scope to list your apps (and `mx:modelrepository:repo:read` to clone). A Mendix company admin is asked once which team member they are.
+- **🔀 Processes tab** (Project Management, between the Design gallery and Standup): every business process in the app per user role, drawn as swimlanes with each screen on its wireframe, the logic and decisions between them, and each step marked built, planned or differing from the app's model at the same commit (a missing microflow, a role that can't open the page). Per role, the pages it can open that sit on no step. Reads the toolkit's `design/process-model.json`; no model, no change. See [Processes](/docs/using-the-office/processes).
 
 ## 2026-11-09 · release 86 (`0c31cb9`)
 
