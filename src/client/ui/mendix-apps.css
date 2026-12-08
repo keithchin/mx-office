@@ -1,0 +1,24 @@
+/* ☁️ My Mendix apps (./mendix-apps.ts). */
+.modal.mx-apps { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); display: flex; flex-direction: column; }
+.mx-apps .body { overflow-y: auto; display: grid; gap: 10px; }
+.mx-apps-bar { display: flex; gap: 8px; }
+.mx-apps-search { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); font: inherit; }
+.mx-apps-who { margin: 0; color: var(--muted); font-size: 13px; }
+.mx-apps-out { display: grid; gap: 12px; }
+.mx-apps-card { border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.mx-apps-card h3 { margin: 0; padding: 10px 14px 0; font-size: 14px; }
+.mx-apps-card > .mx-apps-note { padding: 4px 14px 8px; }
+.mx-apps-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 124px; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.mx-apps-card > .mx-apps-row:first-child { border-top: 0; }
+.mx-apps-main { min-width: 0; }
+.mx-apps-name { font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mx-apps-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-apps-row[data-failed='true'] .mx-apps-sub { color: var(--bad-ink); white-space: normal; }
+.mx-apps-chip { padding: 1px 7px; border-radius: 9px; background: var(--accent-soft, var(--good-soft)); color: var(--ink); font-size: 11px; font-weight: 600; }
+.mx-apps-chip.soft { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+.mx-apps-portal { font-size: 12.5px; white-space: nowrap; }
+.mx-apps-act { justify-self: end; white-space: nowrap; }
+.mx-apps-muted, .mx-apps-busy { color: var(--muted); font-size: 12.5px; }
+.mx-apps-note { margin: 0; color: var(--muted); font-size: 13px; }
+.mx-apps-err { margin: 0; color: var(--bad-ink); }
+.mx-apps-pick { display: flex; gap: 8px; flex-wrap: wrap; }

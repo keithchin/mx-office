@@ -62,6 +62,26 @@ Each fix runs only when you press its button, and writes only what it says:
 
 Importing past spend from earlier local sessions is not offered yet.
 
+## My Mendix apps
+
+On **➕ Add a project**, admins have **☁️ My Mendix apps**: every Mendix app your Mendix account (the token in **Settings › Connections › Mendix**) is a member of, from the Mendix Projects API. The token needs the `mx:app:metadata:read` scope to list your apps, and `mx:modelrepository:repo:read` to clone one. A search box narrows the list, **↻** asks Mendix again (otherwise the list is kept a minute), and each row has a **Portal ↗** link and one action:
+
+| Where the app is | Action |
+|---|---|
+| An office project (its folder, or its Team Server record) | **Open**: into the project |
+| A folder on this machine (its Team Server app id in `.git/config`, or a folder with the app's name, marked *Folder with the same name*) | **Open folder**: the [readiness check](#the-readiness-check) with the path filled in, then **Attach and open session** |
+| Not on this machine, and your role can change the model | **Clone**: from Team Server into `<projects home>/mendix/<app>` (a number is added when the folder is taken), then the readiness check on the new folder |
+| Not on this machine, and your role can't change the model | *No model access* |
+
+Below the list, **Other app folders on this machine** shows folders with an `.mpr` that none of your apps matched, such as an app whose code lives on GitHub, each with **Open folder**.
+
+How it works:
+
+- **Where it looks.** The projects home (its folders and theirs), `~/Mendix` (Studio Pro's default folder) and every office project's folder. It reads files only (a folder's listing and its `.git/config`) and skips Studio copies and `node_modules`.
+- **Who you are.** Mendix has no "who am I" call, so the first time the office takes an app it knows (a folder's Team Server app id, an office project's record, or the Deploy API's app list), reads its team, and asks Mendix which member's app list your token may read: that one is you. A Mendix company admin may read everyone's, so the list then asks **Which one is you?** (unless one member's name is your git `user.name`). Your user id is kept in the office's data (`mendix-apps/me.json`) with a short hash of the token, never the token, so a new token finds it again.
+- **A clone** uses the token for that one git command only (as Team Server sync does), fetches Studio Pro's history notes, and writes what Studio Pro reads to treat the folder as a Team Server app (`mendix.sprintr-project-id`, origin with its trailing slash). It runs in the background: the row shows *Cloning…* and the list checks every 2 seconds while it's open. A refused clone says why in the row. It's written in the audit log as `mendix-apps.clone`.
+- Without a Mendix token (a test office never has one) nothing is asked: the list says to connect your account first.
+
 ## The Session screen
 
 Arriving on an Expert-mode project opens **General › Session**. The Overview, Roadmap, Documents, Budget, Testing and Monitoring pages are still in the navigation; the team's own pages (Team, Team boards, Board, Approvals, Standup) and the team-lead panel are not shown on an Expert-mode project.

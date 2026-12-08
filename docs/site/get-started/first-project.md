@@ -344,3 +344,5 @@ The new project's Command Center shows a **🧰 Project setup** panel with the t
 ## Add an existing repository instead
 
 **➕ Add project** opens *Add a project*. Search your repositories or type `owner/name`. The office clones it with its own `gh` login and opens it as a project. Admins can choose the folder with **📁 Change folder**.
+
+For a Mendix app, **☁️ My Mendix apps** (admins) lists every app your Mendix account is a member of, and opens, attaches or clones each one: see [My Mendix apps](../using-the-office/expert-mode.md#my-mendix-apps).
