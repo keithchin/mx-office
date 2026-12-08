@@ -35,6 +35,7 @@ import { searchRoutes } from './search.js';
 import { teamRoutes } from './teams.js';
 import { deliverableRoutes } from './deliverables.js';
 import { processMapRoutes } from './process-map.js';
+import { processesRoutes } from './processes.js';
 import { serviceRoutes } from './services.js';
 import { studioRoutes } from './studio.js';
 import { wizardRoutes } from './wizard.js';
